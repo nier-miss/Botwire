@@ -2,7 +2,7 @@
 
 **Unzip it, drop the weights in, double-click `start.bat`.** Botwire reads your card's live free VRAM and offers only context windows that fit it.
 
-For anyone who just wants to run Inkling-2-Mini with no hassle - no flags to learn, a plain read on context, speed and prefill - on the Hotwire builds, or on the untouched ISTA weights those were built from.
+For anyone who just wants to run Inkling-2-Mini with no hassle - no flags to learn, a menu that fits itself to the card in the machine - on the Hotwire builds, or on the untouched ISTA weights those were built from.
 
 The menu's numbers are measured on a real card - one RTX 5080, so far - and everything beyond measurement is labelled extrapolated.
 
