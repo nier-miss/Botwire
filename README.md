@@ -27,7 +27,7 @@ Pick a model, and step 2 shows only the context windows that fit your card right
 2. Get the weights from [huggingface.co/nier-miss/Inkling-2-Mini-Hotwire](https://huggingface.co/nier-miss/Inkling-2-Mini-Hotwire) into the folder (9-12 GB each; add `mmproj-Inkling-2-Mini-BF16.gguf` if you want vision).
 3. Double-click `start.bat`.
 
-**Windows 10/11, NVIDIA card required.** Driver from 2025 or newer for the CUDA 13 engine; on an older card or older driver run `start.bat -Engine cuda12`. About 2.2 GB of disk once extracted, plus 9-12 GB per model file.
+**Windows 10/11, NVIDIA card required.** The launcher picks the engine for your card automatically - older cards get the CUDA 12 PTX build with nothing to set. A driver from 2025 or newer is needed for the CUDA 13 engine; if your driver is older, the first launch exits and prints the exact retry command (`start.bat -Engine cuda12`). About 2.2 GB of disk once extracted, plus 9-12 GB per model file.
 
 Close browsers and other VRAM-hungry apps before launching. The menu follows what is actually free, so a busy desktop simply offers shorter windows.
 
