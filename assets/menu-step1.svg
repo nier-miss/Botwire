@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
-<rect width="1080" height="490" rx="12" fill="#161b22" stroke="#30363d"/>
-<rect x="0" y="0" width="1080" height="56" fill="#1f242c"/>
-<text x="44" y="36" font-size="15" fill="#8b949e">C:\Botwire\start.bat</text>
-<text x="1036" y="36" font-size="15" fill="#6e7681" text-anchor="end">–  □  ✕</text>
-<text x="44" y="78" font-size="16" fill="#58a6ff" font-weight="700">Botwire  -  Inkling 2 Mini launcher</text>
-<text x="44" y="104" font-size="16" fill="#c9d1d9" font-weight="400">card 0: NVIDIA GeForce RTX 5080   16303 MiB total, 2801 MiB in use, compute 12.0</text>
-<text x="44" y="130" font-size="16" fill="#c9d1d9" font-weight="400">engine: b12803  (native kernels for every card present)</text>
-<text x="44" y="182" font-size="16" fill="#e6edf3" font-weight="700">Step 1 of 2 - which quant</text>
-<text x="44" y="260" font-size="16" fill="#e6edf3" font-weight="700">*[1] IQ3_S    10.4 GiB  Hotwire</text>
-<text x="44" y="286" font-size="16" fill="#c9d1d9" font-weight="400">[2] IQ3_XXS  9.6 GiB  Hotwire</text>
-<text x="44" y="312" font-size="16" fill="#c9d1d9" font-weight="400">[3] Q2_K_XL  9.1 GiB  Hotwire</text>
-<text x="44" y="338" font-size="16" fill="#c9d1d9" font-weight="400">[4] IQ2_S    8.2 GiB  Hotwire</text>
-<text x="44" y="364" font-size="16" fill="#8b949e" font-weight="400">   [5] IQ3_S    10.4 GiB  ISTA original, NOT abliterated</text>
-<text x="44" y="442" font-size="16" fill="#8b949e" font-weight="400">* = recommended.  number to pick, [q] to quit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="564" viewBox="0 0 840 564" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
+<rect width="840" height="564" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="0" y="0" width="840" height="58" fill="#1f242c"/>
+<text x="34" y="37" font-size="17" fill="#8b949e">C:\Botwire\start.bat</text>
+<text x="810" y="37" font-size="17" fill="#6e7681" text-anchor="end">–  □  ✕</text>
+<text x="34" y="96" font-size="20" fill="#58a6ff" font-weight="700">Botwire  -  Inkling 2 Mini launcher</text>
+<text x="34" y="126" font-size="20" fill="#8b949e" font-weight="400">card 0: NVIDIA GeForce RTX 5080   16303 MiB total, 2801 MiB in use, compute 12.0</text>
+<text x="34" y="156" font-size="20" fill="#8b949e" font-weight="400">engine: b12803  (native kernels for every card present)</text>
+<text x="34" y="216" font-size="20" fill="#e6edf3" font-weight="700">Step 1 of 2 - which quant</text>
+<text x="34" y="306" font-size="20" fill="#e6edf3" font-weight="700">*[1] IQ3_S    10.4 GiB  Hotwire</text>
+<text x="34" y="336" font-size="20" fill="#c9d1d9" font-weight="400">[2] IQ3_XXS  9.6 GiB  Hotwire</text>
+<text x="34" y="366" font-size="20" fill="#c9d1d9" font-weight="400">[3] Q2_K_XL  9.1 GiB  Hotwire</text>
+<text x="34" y="396" font-size="20" fill="#c9d1d9" font-weight="400">[4] IQ2_S    8.2 GiB  Hotwire</text>
+<text x="34" y="426" font-size="20" fill="#8b949e" font-weight="400">[5] IQ3_S    10.4 GiB  ISTA original, NOT abliterated</text>
+<text x="34" y="516" font-size="20" fill="#8b949e" font-weight="400">* = recommended.  number to pick, [q] to quit</text>
 </svg>

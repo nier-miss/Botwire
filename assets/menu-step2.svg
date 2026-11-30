@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="542" viewBox="0 0 1080 542" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
-<rect width="1080" height="542" rx="12" fill="#161b22" stroke="#30363d"/>
-<rect x="0" y="0" width="1080" height="56" fill="#1f242c"/>
-<text x="44" y="36" font-size="15" fill="#8b949e">C:\Botwire\start.bat</text>
-<text x="1036" y="36" font-size="15" fill="#6e7681" text-anchor="end">–  □  ✕</text>
-<text x="44" y="78" font-size="16" fill="#e6edf3" font-weight="700">Step 2 of 2 - context, vision and interface</text>
-<text x="44" y="130" font-size="16" fill="#c9d1d9" font-weight="400">[v] vision: off</text>
-<text x="44" y="156" font-size="16" fill="#c9d1d9" font-weight="400">[w] interface: web UI   (browser opens at the URL below)</text>
-<text x="44" y="208" font-size="16" fill="#58a6ff" font-weight="700">q8_0 KV - best cache precision</text>
-<text x="44" y="234" font-size="16" fill="#c9d1d9" font-weight="400">      [1] ctx 98304    needs  13466 MiB   spare    36 MiB</text>
-<text x="44" y="260" font-size="16" fill="#c9d1d9" font-weight="400">      [2] ctx 65536    needs  12714 MiB   spare   788 MiB</text>
-<text x="44" y="286" font-size="16" fill="#c9d1d9" font-weight="400">      [3] ctx 32768    needs  11961 MiB   spare  1541 MiB</text>
-<text x="44" y="312" font-size="16" fill="#484f58" font-weight="400">      ...</text>
-<text x="44" y="338" font-size="16" fill="#58a6ff" font-weight="700">q4_0 KV - longer window, slightly lossier cache</text>
-<text x="44" y="364" font-size="16" fill="#c9d1d9" font-weight="400">      [6] ctx 131072   needs  13144 MiB   spare   358 MiB</text>
-<text x="44" y="390" font-size="16" fill="#c9d1d9" font-weight="400">      [7] ctx 98304    needs  12673 MiB   spare   829 MiB</text>
-<text x="44" y="416" font-size="16" fill="#484f58" font-weight="400">      ...</text>
-<text x="44" y="468" font-size="16" fill="#8b949e" font-weight="400">card has 13502 MiB free.  [1] is the sharpest cache at the longest window that fits.</text>
-<text x="44" y="494" font-size="16" fill="#8b949e" font-weight="400">number to start, [v] vision, [w] interface, [b] back to quant, [q] quit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="624" viewBox="0 0 840 624" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
+<rect width="840" height="624" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="0" y="0" width="840" height="58" fill="#1f242c"/>
+<text x="34" y="37" font-size="17" fill="#8b949e">C:\Botwire\start.bat</text>
+<text x="810" y="37" font-size="17" fill="#6e7681" text-anchor="end">–  □  ✕</text>
+<text x="34" y="96" font-size="20" fill="#e6edf3" font-weight="700">Step 2 of 2 - context, vision and interface</text>
+<text x="34" y="156" font-size="20" fill="#c9d1d9" font-weight="400">[v] vision: off</text>
+<text x="34" y="186" font-size="20" fill="#c9d1d9" font-weight="400">[w] interface: web UI   (browser opens at the URL below)</text>
+<text x="34" y="246" font-size="20" fill="#58a6ff" font-weight="700">q8_0 KV - best cache precision</text>
+<text x="34" y="276" font-size="20" fill="#c9d1d9" font-weight="400">      [1] ctx 98304    needs  13466 MiB   spare    36 MiB</text>
+<text x="34" y="306" font-size="20" fill="#c9d1d9" font-weight="400">      [2] ctx 65536    needs  12714 MiB   spare   788 MiB</text>
+<text x="34" y="336" font-size="20" fill="#c9d1d9" font-weight="400">      [3] ctx 32768    needs  11961 MiB   spare  1541 MiB</text>
+<text x="34" y="366" font-size="20" fill="#484f58" font-weight="400">      ...</text>
+<text x="34" y="396" font-size="20" fill="#58a6ff" font-weight="700">q4_0 KV - longer window, slightly lossier cache</text>
+<text x="34" y="426" font-size="20" fill="#c9d1d9" font-weight="400">      [6] ctx 131072   needs  13144 MiB   spare   358 MiB</text>
+<text x="34" y="456" font-size="20" fill="#c9d1d9" font-weight="400">      [7] ctx 98304    needs  12673 MiB   spare   829 MiB</text>
+<text x="34" y="486" font-size="20" fill="#484f58" font-weight="400">      ...</text>
+<text x="34" y="546" font-size="20" fill="#8b949e" font-weight="400">card has 13502 MiB free.  [1] is the sharpest cache at the longest window that fits.</text>
+<text x="34" y="576" font-size="20" fill="#8b949e" font-weight="400">number to start, [v] vision, [w] interface, [b] back to quant, [q] quit</text>
 </svg>

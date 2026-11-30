@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
-<rect width="1200" height="260" rx="12" fill="#0d1117" stroke="#30363d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" font-family="Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospace">
+<rect width="840" height="200" rx="12" fill="#0d1117" stroke="#30363d"/>
 <g opacity="0.12" stroke="#58a6ff" stroke-width="1">
-  <path d="M0 40 H1200 M0 80 H1200 M0 120 H1200 M0 160 H1200 M0 200 H1200 M0 240 H1200"/>
-  <path d="M100 0 V260 M300 0 V260 M500 0 V260 M700 0 V260 M900 0 V260 M1100 0 V260"/>
+  <path d="M0 40 H840 M0 80 H840 M0 120 H840 M0 160 H840"/>
+  <path d="M70 0 V200 M210 0 V200 M350 0 V200 M490 0 V200 M630 0 V200 M770 0 V200"/>
 </g>
-<path d="M60 210 C 220 210 260 120 420 120" stroke="#b07d1e" stroke-width="3" fill="none" opacity="0.55"/>
-<circle cx="420" cy="120" r="5" fill="#b07d1e"/>
-<text x="60" y="110" font-size="64" font-weight="700" fill="#e6edf3">Botwire</text>
-<text x="62" y="146" font-size="20" fill="#8b949e">the Inkling-2-Mini launcher</text>
-<text x="62" y="182" font-size="17" fill="#58a6ff">unzip · drop the weights in · double-click start</text>
-<text x="1140" y="238" text-anchor="end" font-size="14" fill="#484f58">v0.1.0-alpha</text>
+<path d="M42 160 C 155 160 185 92 295 92" stroke="#b07d1e" stroke-width="3" fill="none" opacity="0.55"/>
+<circle cx="295" cy="92" r="4" fill="#b07d1e"/>
+<text x="42" y="84" font-size="52" font-weight="700" fill="#e6edf3">Botwire</text>
+<text x="44" y="114" font-size="17" fill="#8b949e">the Inkling-2-Mini launcher</text>
+<text x="44" y="142" font-size="15" fill="#58a6ff">unzip · drop the weights in · double-click start.bat</text>
+<text x="816" y="184" text-anchor="end" font-size="13" fill="#484f58">v0.1.0-alpha</text>
 </svg>
