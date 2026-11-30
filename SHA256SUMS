@@ -1,0 +1,2 @@
+db5c79ae628d70ad7b587938155ee58ba04df690e71b7982b226ee9dfadabd7d  botwire-v0.1.0-alpha.zip
+# verify: certutil -hashfile botwire-v0.1.0-alpha.zip SHA256

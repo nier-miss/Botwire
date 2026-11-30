@@ -1,0 +1,72 @@
+![Botwire](assets/banner.svg)
+
+**Unzip it, drop the weights in, double-click `start.bat`.** Botwire reads your card's live free VRAM and offers only context windows that fit it.
+
+For anyone who just wants to run Inkling-2-Mini with no hassle - no flags to learn, a plain read on context, speed and prefill - on the Hotwire builds, or on the untouched ISTA weights those were built from.
+
+The menu's numbers are measured on a real card - one RTX 5080, so far - and everything beyond measurement is labelled extrapolated.
+
+![step 1](assets/menu-step1.svg)
+
+Pick a model, and step 2 shows only the context windows that fit your card right now - nothing to size by hand. The estimate follows what is actually free: close browsers and other VRAM-hungry apps to see the longest windows.
+
+![step 2](assets/menu-step2.svg)
+
+## The short version
+
+- One zip: two llama.cpp builds - CUDA 13 for RTX 30-series and newer, CUDA 12 PTX for older cards - behind a two-screen wizard. No install, no admin rights, nothing phones home.
+- When it starts you get an OpenAI-compatible API (`/v1`) and llama.cpp's own web UI on the same port - with vision if the projector file is in the folder (see step 2 below).
+- Recognises **Inkling-2-Mini-Hotwire** and the **ISTA originals** by exact byte size - a truncated download is refused, not launched.
+- Blocked options say why. Offered options fit. Anything extrapolated is labelled extrapolated.
+- Every wizard launch (not `-Auto`) saves a double-clickable `.bat` that replays your exact setup.
+- q8_0 cache tops at 131,072 tokens - the measured ceiling on a 16 GB card, published in the [model repo](https://github.com/nier-miss/Inkling-2-Mini-Hotwire). Longer windows switch to q4_0, and only on cards with room for them.
+
+## Quick start
+
+1. Download the zip from the [releases page](https://github.com/nier-miss/Botwire/releases) and extract it anywhere.
+2. Get the weights from [huggingface.co/nier-miss/Inkling-2-Mini-Hotwire](https://huggingface.co/nier-miss/Inkling-2-Mini-Hotwire) into the folder (9-12 GB each; add `mmproj-Inkling-2-Mini-BF16.gguf` if you want vision).
+3. Double-click `start.bat`.
+
+**Windows 10/11, NVIDIA card required.** Driver from 2025 or newer for the CUDA 13 engine; on an older card or older driver run `start.bat -Engine cuda12`. About 2.2 GB of disk once extracted, plus 9-12 GB per model file.
+
+Close browsers and other VRAM-hungry apps before launching. The menu follows what is actually free, so a busy desktop simply offers shorter windows.
+
+## If Windows shows a security warning
+
+Opening and extracting the zip never warns. The warning appears when you *run* things, because the binaries are unsigned: an "Open File - Security Warning" dialog (Unknown Publisher, Run / Cancel) on double-clicking `start.bat`, and again for the engine - and it repeats on every run until you do one of these, both one-time:
+
+- before extracting: right-click the **zip**, choose **Properties**, and on the **General** tab tick **Unblock** at the bottom, then **OK** - nothing ever warns;
+- or in the warning itself: untick "Always ask before opening this file" - once for the bat, once for the engine.
+
+No admin, no security settings. This is Windows' standard treatment of downloaded, unsigned open-source binaries - llama.cpp's own releases get the same. Verify the zip against [SHA256SUMS](SHA256SUMS) if you want it proven rather than trusted.
+
+
+Problems or feedback: [open an issue](https://github.com/nier-miss/Botwire/issues) - that is what the alpha is for.
+
+## Flags
+
+| flag | what it does |
+|---|---|
+| `-Auto` | take every recommendation, serve quietly |
+| `-Model` `-Ctx` `-Kv` `-Vision` `-Web` `-Port` | launch unattended, all validated |
+| `-Build ista` | run the ISTA originals instead of our build (default: auto) |
+| `-Bench` | prints one quick speed number (reads lower than llama-bench), then serves |
+| `-Tier N` | shows what the menu would look like on an N GB card - **it will not launch** |
+| `-Engine cuda12` | force the CUDA 12 PTX engine (older cards, older drivers) |
+| `-NoSave` | don't write the replay `.bat` |
+
+**Two GPUs:** the model runs entirely on the card with the most free VRAM. Layer splitting is deliberately absent in alpha - the fit math is single-card-shaped, and a split from wrong math could quietly load a full card. It returns once measured on real two-card hardware.
+
+## Status: alpha
+
+Everything is tested on one RTX 5080 (Windows 11), including a clean-machine simulation of the packaging. Not yet run on a real 12 GB card, a real Turing card, or any two-GPU box. If you own one of those, running it and reporting back is the point of alpha.
+
+Weights: [huggingface.co/nier-miss/Inkling-2-Mini-Hotwire](https://huggingface.co/nier-miss/Inkling-2-Mini-Hotwire)
+
+Build and verification: [github.com/nier-miss/Inkling-2-Mini-Hotwire](https://github.com/nier-miss/Inkling-2-Mini-Hotwire)
+
+ISTA originals and the vision projector: [huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)
+
+Scan what you download, always: [gguf-radar](https://github.com/Root0ne/gguf-radar)
+
+License: MIT for the launcher. The bundled llama.cpp builds and CUDA libraries are covered in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
