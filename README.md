@@ -43,28 +43,39 @@ No admin, no security settings. This is Windows' standard treatment of downloade
 
 Problems or feedback: [open an issue](https://github.com/nier-miss/Botwire/issues) - that is what the alpha is for.
 
-## Measured cards
+## How fast will this be on my card?
 
-Community reference numbers, one fixed protocol: **pp512, tg128, flash attention on,
-q8_0 KV cache, `-ngl 99`, `-r 2`** (`pp512-tg128-v1`). Every number is one real
-llama-bench run - short-context model speed on that card, **not** long-context
-performance. There is no interpolation and no averaging. Press **[t]** in the launcher
-(or use `-Bench`) to measure your card and paste the record into a new issue; the rules
-for merging live in [BENCH-CURATION.md](BENCH-CURATION.md).
+If your card is in the table below, those are real measured numbers. If it isn't,
+nobody knows yet — press **[t]** in the launcher (about a minute) and paste what it
+prints into a [new issue](https://github.com/nier-miss/Botwire/issues). Next release,
+your card is in the table for everyone after you.
 
-Note: the numbers below are decode/generation speed at the fixed protocol on a quiet
-GPU. A busy GPU (a miner, a game) reads low, and the record says so when it happens.
+The two numbers: **decode** is how fast it types (~88 tokens/sec on a 5080 — the one
+you feel). **prefill** is how fast it reads what you paste (~2,900/sec, you almost
+never wait on it). A busy GPU reads low; the record says so and those rows are refused.
 
-| card | model | build | pp512 | tg128 |
+| card | model | build | decode (tg128) | prefill (pp512) |
 |---|---|---|---|---|
-| RTX 5080 (16303 MiB) | IQ2_S | hotwire | 2587 tok/s | 95.0 tok/s |
-| RTX 5080 (16303 MiB) | Q2_K_XL | hotwire | 2576 tok/s | 91.9 tok/s |
-| RTX 5080 (16303 MiB) | IQ3_XXS | hotwire | 2864 tok/s | 91.3 tok/s |
-| RTX 5080 (16303 MiB) | IQ3_S | hotwire | 2874 tok/s | 87.8 tok/s |
-| RTX 5080 (16303 MiB) | IQ2_S | ista | 2593 tok/s | 95.7 tok/s |
-| RTX 5080 (16303 MiB) | Q2_K_XL | ista | 2570 tok/s | 92.7 tok/s |
-| RTX 5080 (16303 MiB) | IQ3_XXS | ista | 2883 tok/s | 91.8 tok/s |
-| RTX 5080 (16303 MiB) | IQ3_S | ista | 2895 tok/s | 88.2 tok/s |
+| RTX 5080 (16303 MiB) | IQ2_S | hotwire | 95.0 tok/s | 2587 tok/s |
+| RTX 5080 (16303 MiB) | Q2_K_XL | hotwire | 91.9 tok/s | 2576 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_XXS | hotwire | 91.3 tok/s | 2864 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_S | hotwire | 87.8 tok/s | 2874 tok/s |
+| RTX 5080 (16303 MiB) | IQ2_S | ista | 95.7 tok/s | 2593 tok/s |
+| RTX 5080 (16303 MiB) | Q2_K_XL | ista | 92.7 tok/s | 2570 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_XXS | ista | 91.8 tok/s | 2883 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_S | ista | 88.2 tok/s | 2895 tok/s |
+
+<details>
+<summary>The fine print (protocol, and what these numbers are not)</summary>
+
+One fixed protocol: **pp512, tg128, flash attention on, q8_0 KV cache, `-ngl 99`,
+`-r 2`** (`pp512-tg128-v1`). Every number is one real llama-bench run — short-context
+model speed on that card, **not** long-context performance (decode slows as the
+window fills; that is normal and affects every model). There is no interpolation
+and no averaging. The rules for merging submissions live in
+[BENCH-CURATION.md](BENCH-CURATION.md).
+
+</details>
 
 ## Flags
 
