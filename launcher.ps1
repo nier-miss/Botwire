@@ -5,10 +5,11 @@
   Step 1  which quant        too big for this card is shown and blocked, with the reason
   Step 2  context + vision   two bands (q8_0 for cache precision, q4_0 for window);
                              [v] toggles vision live so you see what 778 MiB costs
-  Step 3  launch             start, wait for the API, open the dashboard
+                             then it starts, waits for the API, opens the dashboard
 
   Unattended: every step has a flag, and -Auto takes all the recommendations.
-  -Bench measures decode speed on this card and exits.
+  [t] or -Bench runs one fixed-protocol llama-bench and prints a record for the
+  community table (see cards.json); a simulated -Tier will neither launch nor bench.
 
   VRAM numbers come from constants measured 2026-11-30 on a live RTX 5080 (20 cells,
   vram_sweep logs in the project workspace), and every fit is checked against LIVE FREE
@@ -42,7 +43,7 @@ $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 # 512 keeps every offered row on the good side of that line.
 $Reserve     = 512
 $VisionCost  = 778
-$MeasuredMax = 262144
+
 $ExtrapMax   = 524288
 $FloorCtx    = 32768
 # q8_0 tops at 131,072: that is the measured ceiling for this family (the published model
@@ -116,6 +117,19 @@ if ($Tier -gt 0) {
     $main.Free  = $main.Total - $main.Idle
     # Idle is total-minus-free, so it already carries this card's WDDM gap; a simulated
     # card would have its own, this is the closest honest guess.
+}
+
+# --- measured-card check, for the bench invitation only. cards.json is optional:
+# --- a missing or broken file fails open, meaning the invitation shows.
+$cardMeasured = $false
+$cardsJsonPath = Join-Path $Root 'cards.json'
+if (Test-Path $cardsJsonPath) {
+    try {
+        $cj = Get-Content $cardsJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($c in @($cj.cards)) {
+            if ($c.name -eq $main.Name -and [int]$c.vram_mib -eq $main.Total) { $cardMeasured = $true }
+        }
+    } catch { }
 }
 
 # --- discovery: match the .gguf files present against the known sizes ------
@@ -198,6 +212,71 @@ if ($Vision -eq 'on') {
     if ($haveVision) { $visionOn = $true }
     else { Write-Host '  Vision was requested but the mmproj file is not here; continuing text-only.' -ForegroundColor Yellow }
 }
+# --- bench: one real llama-bench run at the fixed reference protocol -------------
+# The protocol is fixed so every submitted record is comparable: pp512, tg128, flash
+# attention on, q8_0 KV cache, -ngl 99, -mg pinned to the main card, 2 repetitions.
+# There is NO context choice: llama-bench derives its short context from the prompt
+# size, so these numbers describe the model on this card, never a long-context window.
+# Nothing from the record may identify the machine beyond the card itself.
+function Invoke-CardBench($bm) {
+    if ($Tier -gt 0) { Fail '-Tier simulates a card for menu testing only. Re-run without -Tier to benchmark for real.' }
+    $bexe = Join-Path $Root "$engineDir\llama-bench.exe"
+    if (-not (Test-Path $bexe)) { Fail "llama-bench.exe is missing from $engineDir. Re-extract the whole zip without skipping folders." }
+    $env:CUDA_DEVICE_ORDER = 'PCI_BUS_ID'
+    # contention check: a GPU already busy (a miner, a game, a render) makes every number
+    # read low, and the submitter would never know. Warn, and stamp it into the record.
+    $util = -1
+    try { $util = [int]((@(& nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader -i $main.Index) | Select-Object -First 1).Trim() -replace '%','') } catch { }
+    $gpuBusy = ($util -ge 10)
+    Write-Host ''
+    Write-Host ("  benchmarking {0} ({1}) - llama-bench, about a minute..." -f $bm.Name, $bm.Build) -ForegroundColor Cyan
+    if ($gpuBusy) {
+        Write-Host ("  the GPU is already {0}% busy with other work - these numbers will read low." -f $util) -ForegroundColor Yellow
+        Write-Host '  close GPU-heavy apps (a miner, a game) and run [t] again for clean numbers.' -ForegroundColor Yellow
+    }
+    $benchArgs = @('-m', ('"' + $bm.Path + '"'), '-p','512','-n','128','-fa','on',
+                   '-ctk','q8_0','-ctv','q8_0','-ngl','99','-r','2','-mg',"$($main.Index)")
+    # Start-Process + file redirect: under $ErrorActionPreference=Stop, a native command's
+    # stderr would throw through 2>&1, and llama-bench announces its devices on stderr.
+    $tmp = Join-Path $env:TEMP ("botwire-bench-" + [guid]::NewGuid().ToString('N'))
+    $out = ''
+    try {
+        $p = Start-Process -FilePath $bexe -ArgumentList $benchArgs -WorkingDirectory $Root -NoNewWindow -Wait -PassThru -RedirectStandardOutput "$tmp.out" -RedirectStandardError "$tmp.err"
+        $out = [IO.File]::ReadAllText("$tmp.out")
+        if ($p.ExitCode -ne 0) {
+            Write-Host ("  llama-bench exited with code {0}." -f $p.ExitCode) -ForegroundColor Red
+            Write-Host (([IO.File]::ReadAllText("$tmp.err")) -split "`n" | Select-Object -Last 8) -ForegroundColor DarkGray
+            return
+        }
+    } finally {
+        Remove-Item "$tmp.out","$tmp.err" -ErrorAction SilentlyContinue
+    }
+    $pp = $tg = $ppSd = $tgSd = $null
+    if ($out -match 'pp512\s*\|\s*([\d.]+)\s*(?:\+/-|\+-|\u00b1)\s*([\d.]+)') { $pp = $Matches[1]; $ppSd = $Matches[2] }
+    if ($out -match 'tg128\s*\|\s*([\d.]+)\s*(?:\+/-|\+-|\u00b1)\s*([\d.]+)') { $tg = $Matches[1]; $tgSd = $Matches[2] }
+    if (-not $pp -or -not $tg) {
+        Write-Host '  llama-bench finished but its numbers could not be read from the output.' -ForegroundColor Yellow
+        Write-Host (($out -split "`n") | Select-Object -Last 6) -ForegroundColor DarkGray
+        return
+    }
+    $drv = ''
+    try { $drv = (@(& nvidia-smi --query-gpu=driver_version --format=csv,noheader -i $main.Index) | Select-Object -First 1).Trim() } catch { }
+    $date = Get-Date -Format 'yyyy-MM-dd'
+    Write-Host ''
+    if (-not $cardMeasured) {
+        Write-Host '  this card has not been measured - run [t] and paste the block it prints into a GitHub issue (public) to add it to the reference table' -ForegroundColor DarkYellow
+        Write-Host ''
+    }
+    Write-Host '  BOTWIRE-BENCH pp512-tg128-v1' -ForegroundColor Green
+    Write-Host ("  card: {0} | vram: {1} MiB | driver: {2}" -f $main.Name, $main.Total, $drv) -ForegroundColor Green
+    Write-Host ("  model: {0} | build: {1} | engine: {2}" -f $bm.Name, $bm.Build, $engineDir) -ForegroundColor Green
+    $busyTag = if ($gpuBusy) { " | gpu_busy: {0}%" -f $util } else { '' }
+    Write-Host ("  pp512: {0} +- {1} tok/s | tg128: {2} +- {3} tok/s | reps: 2{4}" -f $pp, $ppSd, $tg, $tgSd, $busyTag) -ForegroundColor Green
+    Write-Host ("  date: {0}" -f $date) -ForegroundColor Green
+    Write-Host '  submit: https://github.com/nier-miss/Botwire/issues' -ForegroundColor Green
+    Write-Host ''
+}
+
 # --- port check, before any VRAM reasoning: a seat already running on this card
 # --- fills VRAM, and that must read as "already serving", not "does not fit"
 function Get-PortState([int]$p) {
@@ -213,7 +292,7 @@ function Get-PortState([int]$p) {
     } catch { }
     return 'other'
 }
-switch (Get-PortState $Port) {
+if (-not $Bench) { switch (Get-PortState $Port) {
     'llama' {
         try {
             $props = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/props" -TimeoutSec 2
@@ -235,6 +314,28 @@ switch (Get-PortState $Port) {
         if ($loading) { Write-Host "  Port $Port has a llama-server still loading on it. Nothing new was started." -ForegroundColor Yellow; exit 0 }
         Fail "Port $Port is held by something that is not llama.cpp. Re-run with -Port <number>."
     }
+} }
+
+# --- bench path: a real measurement, never a launch --------------------------------
+if ($Bench) {
+    if ($Ctx -gt 0 -or $Kv) { Fail 'The bench protocol is fixed (pp512, tg128, flash attention, q8_0 KV). -Ctx and -Kv do not apply to -Bench.' }
+    if ($Vision -ne '') { Fail '-Vision does not apply to -Bench: the protocol is vision-off.' }
+    if ($Tier -gt 0) { Fail '-Tier simulates a card for menu testing only. Re-run without -Tier to benchmark for real.' }
+    $bm = $null
+    if ($Model) {
+        $bc = @($present | Where-Object { $_.Name -eq $Model })
+        if ($Build -ne 'auto') { $bc = @($bc | Where-Object { $_.Build -eq $Build }) }
+        if ($bc.Count -eq 0) {
+            $want = if ($Build -ne 'auto') { " from the $Build build" } else { '' }
+            Fail "No $Model$want in this folder. Files are recognised by size, not by name."
+        }
+        $bm = $bc[0]
+    } else {
+        $bm = @($present | Where-Object { Test-Fits $_ 'q4_0' $FloorCtx $false })[0]
+        if (-not $bm) { $bm = $present[0] }
+    }
+    Invoke-CardBench $bm
+    exit 0
 }
 
 if ($Model) {
@@ -290,11 +391,22 @@ while (-not $chosen) {
             }
         }
         Write-Host ''
-        Write-Host '   * = recommended.  number to pick, [q] to quit' -ForegroundColor DarkGray
+        if (-not $cardMeasured) {
+            Write-Host '   this card has not been measured - run [t] and paste the block it prints into a GitHub issue (public) to add it to the reference table' -ForegroundColor DarkYellow
+            Write-Host ''
+        }
+        Write-Host '   * = recommended.  number to pick, [t] test this card, [q] to quit' -ForegroundColor DarkGray
         Write-Host ''
         while (-not $chosenModel) {
             $a = Read-Host '  choice'
             if ($a -eq 'q') { exit 0 }
+            if ($a -eq 't') {
+                $bm = if ($rec) { $rec } else { $present[0] }
+                Invoke-CardBench $bm
+                Write-Host '  press Enter to go back to the list...' -ForegroundColor DarkGray
+                [void](Read-Host)
+                continue
+            }
             $n = 0
             if ([string]::IsNullOrWhiteSpace($a)) { if ($rec) { $chosenModel = $rec }; break }
             if ([int]::TryParse($a, [ref]$n) -and $n -ge 1 -and $n -le $present.Count) {
@@ -445,30 +557,6 @@ try {
     Write-Host ''
     Write-Host ("  serving {0}  ctx {1}" -f (Split-Path -Leaf $props.model_path), $servedCtx) -ForegroundColor Green
 } catch { Write-Host '  health OK but /props did not answer yet.' -ForegroundColor Yellow }
-
-if ($Bench) {
-    Write-Host '  measuring decode speed (~25 s)...'
-    $t0 = Get-Date
-    $body = @{ model='x'; messages=@(@{role='user'; content='Count from 1 to 120, one number per line.'}); max_tokens=128; temperature=0 } | ConvertTo-Json -Depth 5
-    try {
-        $r = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/v1/chat/completions" -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 300
-        $dt = ((Get-Date) - $t0).TotalSeconds
-        $n = if ($r.usage -and $r.usage.completion_tokens) { [int]$r.usage.completion_tokens } else { 0 }
-        $used = ((& nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits) | ForEach-Object { [int]$_ } | Measure-Object -Sum).Sum
-        Write-Host ''
-        if ($n -gt 0) {
-            Write-Host ("  {0:N1} tok/s on this card, {1} tokens generated, ctx {2}, {3} MiB in use" -f ($n / $dt), $n, $servedCtx, $used) -ForegroundColor Green
-        } else {
-            Write-Host '  bench finished, but the server reported no token count.' -ForegroundColor Yellow
-        }
-        Write-Host '  One short request: includes prompt processing and any thinking tokens, so it reads'
-        Write-Host '  lower than llama-bench. Useful to compare cards, not to compare with the published'
-        Write-Host '  figures. It says nothing about long-context slowdown.' -ForegroundColor DarkGray
-    } catch { Write-Host "  bench request failed: $_" -ForegroundColor Red }
-    Write-Host ''
-    Write-Host '  Server left running. Close its window to stop it.' -ForegroundColor DarkGray
-    exit 0
-}
 
 # --- save a replayable .bat, named after every choice that changes behaviour ---
 # Every flag that alters what runs must appear in the name, or a silent overwrite

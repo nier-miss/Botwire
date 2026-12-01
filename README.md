@@ -43,6 +43,29 @@ No admin, no security settings. This is Windows' standard treatment of downloade
 
 Problems or feedback: [open an issue](https://github.com/nier-miss/Botwire/issues) - that is what the alpha is for.
 
+## Measured cards
+
+Community reference numbers, one fixed protocol: **pp512, tg128, flash attention on,
+q8_0 KV cache, `-ngl 99`, `-r 2`** (`pp512-tg128-v1`). Every number is one real
+llama-bench run - short-context model speed on that card, **not** long-context
+performance. There is no interpolation and no averaging. Press **[t]** in the launcher
+(or use `-Bench`) to measure your card and paste the record into a new issue; the rules
+for merging live in [BENCH-CURATION.md](BENCH-CURATION.md).
+
+Note: the numbers below are decode/generation speed at the fixed protocol on a quiet
+GPU. A busy GPU (a miner, a game) reads low, and the record says so when it happens.
+
+| card | model | build | pp512 | tg128 |
+|---|---|---|---|---|
+| RTX 5080 (16303 MiB) | IQ2_S | hotwire | 2587 tok/s | 95.0 tok/s |
+| RTX 5080 (16303 MiB) | Q2_K_XL | hotwire | 2576 tok/s | 91.9 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_XXS | hotwire | 2864 tok/s | 91.3 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_S | hotwire | 2874 tok/s | 87.8 tok/s |
+| RTX 5080 (16303 MiB) | IQ2_S | ista | 2593 tok/s | 95.7 tok/s |
+| RTX 5080 (16303 MiB) | Q2_K_XL | ista | 2570 tok/s | 92.7 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_XXS | ista | 2883 tok/s | 91.8 tok/s |
+| RTX 5080 (16303 MiB) | IQ3_S | ista | 2895 tok/s | 88.2 tok/s |
+
 ## Flags
 
 | flag | what it does |
@@ -50,8 +73,8 @@ Problems or feedback: [open an issue](https://github.com/nier-miss/Botwire/issue
 | `-Auto` | take every recommendation, serve quietly |
 | `-Model` `-Ctx` `-Kv` `-Vision` `-Web` `-Port` | launch unattended, all validated |
 | `-Build ista` | run the ISTA originals instead of our build (default: auto) |
-| `-Bench` | prints one quick speed number (reads lower than llama-bench), then serves |
-| `-Tier N` | shows what the menu would look like on an N GB card - **it will not launch** |
+| `-Bench` | run the real llama-bench measurement and print a paste-able record, then exit |
+| `-Tier N` | shows what the menu would look like on an N GB card - **it will not launch or bench** |
 | `-Engine cuda12` | force the CUDA 12 PTX engine (older cards, older drivers) |
 | `-NoSave` | don't write the replay `.bat` |
 

@@ -1,0 +1,115 @@
+{
+  "protocol": "pp512-tg128-v1",
+  "cards": [
+    {
+      "name": "NVIDIA GeForce RTX 5080",
+      "vram_mib": 16303,
+      "rows": [
+        {
+          "model": "IQ3_S",
+          "build": "hotwire",
+          "pp": 2874.02,
+          "pp_sd": 13.37,
+          "tg": 87.84,
+          "tg_sd": 0.2,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "IQ3_XXS",
+          "build": "hotwire",
+          "pp": 2863.55,
+          "pp_sd": 23.02,
+          "tg": 91.32,
+          "tg_sd": 0.27,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "Q2_K_XL",
+          "build": "hotwire",
+          "pp": 2576.17,
+          "pp_sd": 4.31,
+          "tg": 91.89,
+          "tg_sd": 0.58,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "IQ2_S",
+          "build": "hotwire",
+          "pp": 2586.74,
+          "pp_sd": 15.67,
+          "tg": 94.96,
+          "tg_sd": 0.11,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "IQ3_S",
+          "build": "ista",
+          "pp": 2894.66,
+          "pp_sd": 62.62,
+          "tg": 88.15,
+          "tg_sd": 1.15,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "IQ3_XXS",
+          "build": "ista",
+          "pp": 2883.33,
+          "pp_sd": 49.13,
+          "tg": 91.84,
+          "tg_sd": 0.4,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "Q2_K_XL",
+          "build": "ista",
+          "pp": 2570.05,
+          "pp_sd": 30.9,
+          "tg": 92.73,
+          "tg_sd": 0.05,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        },
+        {
+          "model": "IQ2_S",
+          "build": "ista",
+          "pp": 2592.76,
+          "pp_sd": 1.28,
+          "tg": 95.71,
+          "tg_sd": 2.08,
+          "reps": 2,
+          "engine": "b12803",
+          "driver": "596.49",
+          "date": "2026-11-30",
+          "source": "owner"
+        }
+      ]
+    }
+  ]
+}

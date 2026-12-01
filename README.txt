@@ -49,6 +49,10 @@ WHAT HAPPENS WHEN YOU DOUBLE-CLICK
   Step 1  which quant. One line per model in the folder, best first, with the recommended
           one marked. A model that cannot reach a 32,768-token window on this card is
           shown but blocked, with the reason. Picking a blocked one just asks again.
+Press [t] instead to benchmark this card for real (about a minute) and print a
+record you can paste into a GitHub issue. The bench protocol is fixed - pp512,
+tg128, flash attention on, q8_0 KV cache - so every submitted card is comparable.
+If the GPU is already busy (a miner, a game), the record says so and reads low.
   Step 2  context, vision and interface. Two bands for the model you picked:
               q8_0 KV - best cache precision, tops at 131,072 (the measured ceiling)
               q4_0 KV - slightly lossier cache; the only way past 131,072
@@ -102,8 +106,9 @@ COMMAND LINE
     start.bat -Build ista                   the original model instead of ours (default: auto)
     start.bat -Web api                      serve without opening a browser
     start.bat -NoSave                       do not write a shortcut .bat
-    start.bat -Bench                       prints one quick speed number (reads lower than
-                                       llama-bench; see the note it prints), then serves
+    start.bat -Bench                       run the real llama-bench measurement and print a
+                                       record you can paste into a GitHub issue to add the
+                                       card to the community reference table, then exit
     start.bat -Port 8081 -NoBrowser         (1-65535)
     start.bat -Engine cuda12               force the PTX engine; -Engine native forces the
                                            fast one (default: auto-detect)
@@ -145,7 +150,9 @@ HOW THE NUMBERS ARE MADE
   lighter than the same config measured clean on another day. The menu trusts the line
   fitted from clean cells, not a reading taken at the edge.
 
-  Measured throughput, 512-token prompt, 128 generated, 3 runs:
+  Measured throughput, 512-token prompt, 128 generated, 3 runs (an early development
+  run; decode speed wobbles a few percent between days and machines - run [t] for this
+  card's own numbers, and the community table in the repo holds dated rows):
         IQ3_S  q8_0  16 GB profile   3,227 tok/s prefill    96.4 tok/s decode
         IQ2_S  q4_0  12 GB profile   2,856 tok/s prefill   104.1 tok/s decode
   and a long prompt on IQ3_S at 131k: 989 tok/s prefill, 49.1 tok/s decode.
